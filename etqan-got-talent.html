@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETQAN GOT TALENT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 50%, #f5f3ff 100%);
+    }
+    .card-gradient {
+      background: linear-gradient(145deg, #ffffff 0%, #faf5ff 100%);
+    }
+    .glow-effect {
+      box-shadow: 0 0 30px rgba(196, 124, 255, 0.3);
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.2); }
+    }
+    .sparkle {
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(196, 124, 255, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(196, 124, 255, 0.7); }
+    }
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(196, 124, 255, 0.1);
+    }
+    .vote-btn:hover {
+      transform: scale(1.1);
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #c47cff 0%, #e879f9 100%);
+    }
+    .secondary-gradient {
+      background: linear-gradient(135deg, #d8a5ff 0%, #f0adff 100%);
+    }
+    .password-strength {
+      height: 4px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .strength-weak { background: #ef4444; }
+    .strength-fair { background: #f97316; }
+    .strength-good { background: #eab308; }
+    .strength-strong { background: #22c55e; }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #c47cff 0%, #e879f9 100%);
+      color: white;
+    }
+    .lang-btn {
+      transition: all 0.3s ease;
+    }
+    .nav-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #c47cff 0%, #e879f9 100%);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .search-tab {
+      padding: 12px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    .search-tab.active {
+      border-bottom-color: #c47cff;
+      color: #c47cff;
+    }
+    .search-tab:not(.active) {
+      color: #9ca3af;
+    }
+    .audio-player {
+      background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+      border-radius: 12px;
+      padding: 12px;
+      border: 2px solid #e9d5ff;
+    }
+    .audio-button {
+      background: linear-gradient(135deg, #c47cff 0%, #e879f9 100%);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .audio-button:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+    .audio-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg text-slate-900 scrollbar-hide overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Navigation -->
+   <nav class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 border-b border-purple-200/50">
+    <div class="max-w-7xl mx-auto px-4 py-3"><!-- Top Row: Logo and Language -->
+     <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-3"><!-- Logo -->
+       <div class="w-14 h-14 rounded-xl primary-gradient flex items-center justify-center relative shadow-lg glow-effect">
+        <div class="text-2xl font-black text-white">
+         ⭐
+        </div>
+        <div class="absolute top-0 right-0 w-3 h-3 bg-purple-300 rounded-full sparkle"></div>
+       </div>
+       <div>
+        <h1 class="text-lg font-black text-purple-600">ETQAN GOT TALENT</h1>
+        <p class="text-xs text-purple-400 font-bold">Discover • Create • Shine</p>
+       </div>
+      </div><!-- Language Toggle -->
+      <div class="flex gap-2 bg-purple-100/50 p-1 rounded-lg border border-purple-200"><button onclick="switchLanguage('en')" id="lang-en" class="lang-btn active px-4 py-1 rounded text-sm font-bold transition-all">EN</button> <button onclick="switchLanguage('ar')" id="lang-ar" class="lang-btn px-4 py-1 rounded text-sm font-bold text-slate-400 transition-all">العربية</button>
+      </div>
+     </div><!-- Bottom Row: Navigation Buttons -->
+     <div id="nav-buttons" class="flex items-center gap-2 hidden flex-wrap"><button id="home-btn" onclick="showPage('home')" class="px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-purple-200/30 text-purple-600">🏠 <span class="nav-text-home">Home</span></button> <button id="search-btn" onclick="showPage('search')" class="px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-purple-200/30 text-purple-600">🔍 <span class="nav-text-search">Search</span></button> <button id="profile-btn" onclick="currentUser &amp;&amp; !currentUser.is_guest ? showPage('create-profile') : showPage('login')" class="px-3 py-2 rounded-lg primary-gradient text-sm font-medium transition-all hover:opacity-90 text-white">✨ <span class="nav-text-create">Create</span></button> <button id="logout-btn" onclick="logout()" class="px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-red-200/30 text-red-500">🚪 <span class="nav-text-logout">Logout</span></button>
+     </div>
+    </div>
+   </nav><!-- Login Page -->
+   <div id="login-page" class="page">
+    <div class="h-full flex items-center justify-center px-4 py-12">
+     <div class="card-gradient rounded-3xl p-8 border border-purple-300/50 glow-effect shadow-2xl max-w-md w-full"><!-- Logo -->
+      <div class="mb-8 flex justify-center">
+       <div class="w-32 h-32 rounded-2xl primary-gradient flex items-center justify-center shadow-2xl relative">
+        <div class="text-6xl animate-pulse">
+         ⭐
+        </div>
+        <div class="absolute -top-2 -right-2 w-6 h-6 bg-purple-300 rounded-full sparkle"></div>
+        <div class="absolute -bottom-2 -left-2 w-5 h-5 bg-purple-300 rounded-full sparkle" style="animation-delay: 0.5s;"></div>
+       </div>
+      </div>
+      <h2 class="text-3xl font-black mb-2 text-center bg-gradient-to-r from-purple-600 to-purple-500 bg-clip-text text-transparent"><span class="login-title">ETQAN GOT TALENT</span></h2>
+      <p class="text-center text-slate-600 mb-8 font-bold"><span class="login-subtitle">🎭 Showcase Your Talent to the World</span></p>
+      <form id="login-form" class="space-y-5">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 📧 <span class="login-email">Email Address</span> </label> <input type="email" id="login-email" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="your@email.com">
+        <p id="email-error" class="text-xs text-red-500 mt-1 hidden"></p>
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 🔐 <span class="login-password">Password</span> </label>
+        <div class="relative"><input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="Enter your password"> <button type="button" onclick="togglePasswordVisibility('login-password', 'login-toggle')" id="login-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg">👁️</button>
+        </div>
+        <p id="password-error" class="text-xs text-red-500 mt-1 hidden"></p>
+       </div><button type="submit" id="login-btn" class="w-full py-4 rounded-xl primary-gradient font-bold text-lg text-white transition-all hover:opacity-90 disabled:opacity-50 shadow-lg"> 🚀 <span class="login-btn-text">Login</span> </button>
+      </form>
+      <div class="relative my-6">
+       <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-purple-200"></div>
+       </div>
+       <div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-slate-600"><span class="login-or">Or</span></span>
+       </div>
+      </div><button type="button" onclick="showPage('register')" class="w-full py-3 rounded-xl border-2 border-purple-400 font-bold text-lg text-purple-600 transition-all hover:bg-purple-50"> ✨ <span class="login-register">Create New Account</span> </button>
+      <p class="text-xs text-slate-500 text-center mt-6">🔒 <span class="login-secure">Your account is protected with encryption</span></p>
+     </div>
+    </div>
+   </div><!-- Register Page -->
+   <div id="register-page" class="page hidden">
+    <div class="h-full flex items-center justify-center px-4 py-12">
+     <div class="card-gradient rounded-3xl p-8 border border-purple-300/50 glow-effect shadow-2xl max-w-md w-full">
+      <h2 class="text-2xl font-bold mb-6 text-center bg-gradient-to-r from-purple-600 to-purple-500 bg-clip-text text-transparent">✨ <span class="register-title">Create Account</span></h2>
+      <form id="register-form" class="space-y-5">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 👤 <span class="register-name">Full Name</span> </label> <input type="text" id="register-name" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="Enter your name">
+        <p id="name-error" class="text-xs text-red-500 mt-1 hidden"></p>
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 📧 <span class="register-email">Email Address</span> </label> <input type="email" id="register-email" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="your@email.com">
+        <p id="reg-email-error" class="text-xs text-red-500 mt-1 hidden"></p>
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 🔐 <span class="register-password">Password</span> </label>
+        <div class="relative mb-2"><input type="password" id="register-password" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="Strong password (8+ characters)" oninput="checkPasswordStrength()"> <button type="button" onclick="togglePasswordVisibility('register-password', 'register-toggle')" id="register-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg">👁️</button>
+        </div>
+        <div id="strength-bar" class="password-strength strength-weak mb-2"></div>
+        <p id="strength-text" class="text-xs text-slate-600"><span class="register-strength">Password strength:</span> <span id="strength-label">Weak</span></p>
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"> 🔐 <span class="register-confirm">Confirm Password</span> </label>
+        <div class="relative"><input type="password" id="register-password-confirm" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50 outline-none transition-all text-slate-900 placeholder-slate-400" placeholder="Confirm your password"> <button type="button" onclick="togglePasswordVisibility('register-password-confirm', 'confirm-toggle')" id="confirm-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg">👁️</button>
+        </div>
+        <p id="confirm-error" class="text-xs text-red-500 mt-1 hidden"></p>
+       </div><button type="submit" id="register-btn" class="w-full py-4 rounded-xl primary-gradient font-bold text-lg text-white transition-all hover:opacity-90 disabled:opacity-50 shadow-lg"> ✨ <span class="register-btn-text">Create Account</span> </button>
+      </form>
+      <p class="text-center mt-6"><span class="text-slate-600 text-sm register-have">Already have an account?</span> <button onclick="showPage('login')" class="text-purple-600 font-bold hover:text-purple-700 text-sm"><span class="register-login">Login</span></button></p>
+      <div class="relative my-4">
+       <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-purple-200"></div>
+       </div>
+       <div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-slate-600"><span class="register-or">Or</span></span>
+       </div>
+      </div><button type="button" onclick="loginAsGuest()" class="w-full py-3 rounded-xl bg-purple-100 font-bold text-sm text-purple-600 transition-all hover:bg-purple-200"> 👁️ <span class="register-guest">Browse as Guest</span> </button>
+     </div>
+    </div>
+   </div><!-- Home Page -->
+   <div id="home-page" class="page hidden">
+    <section class="relative py-16 px-4 overflow-hidden">
+     <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 right-10 w-72 h-72 bg-purple-400 rounded-full filter blur-3xl"></div>
+      <div class="absolute bottom-10 left-10 w-72 h-72 bg-purple-300 rounded-full filter blur-3xl"></div>
+     </div>
+     <div class="relative max-w-4xl mx-auto text-center">
+      <div class="mb-8 flex justify-center">
+       <div class="w-40 h-40 rounded-3xl primary-gradient flex items-center justify-center shadow-2xl relative">
+        <div class="text-7xl animate-pulse">
+         ⭐
+        </div>
+        <div class="absolute -top-3 -right-3 w-8 h-8 bg-purple-300 rounded-full sparkle"></div>
+        <div class="absolute -bottom-3 -left-3 w-7 h-7 bg-purple-300 rounded-full sparkle" style="animation-delay: 0.3s;"></div>
+       </div>
+      </div>
+      <h2 class="text-5xl md:text-6xl font-black mb-4"><span class="bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600 bg-clip-text text-transparent">ETQAN GOT TALENT</span></h2>
+      <p class="text-lg text-purple-500 mb-8 font-bold"><span class="home-subtitle">Show Your Talent • Create &amp; Learn • Join the Community</span></p>
+      <div class="flex flex-wrap justify-center gap-4"><button onclick="showPage('create-profile')" class="px-8 py-3 rounded-xl primary-gradient font-bold text-lg text-white transition-all hover:scale-105 pulse-glow"> 🚀 <span class="home-start">Get Started</span> </button> <button onclick="document.getElementById('profiles-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3 rounded-xl border-2 border-purple-400 font-bold text-lg text-purple-600 transition-all hover:bg-purple-100/50"> 👀 <span class="home-browse">Browse Talents</span> </button>
+      </div>
+     </div>
+    </section>
+    <section class="py-8 px-4">
+     <div class="max-w-5xl mx-auto grid grid-cols-3 gap-4">
+      <div class="card-gradient rounded-2xl p-6 text-center border border-purple-300/50 shadow-md">
+       <div class="text-3xl font-bold text-purple-600" id="stat-profiles">
+        0
+       </div>
+       <div class="text-slate-600 text-sm font-medium">
+        <span class="stats-talents">Talents Registered</span>
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center border border-purple-300/50 shadow-md">
+       <div class="text-3xl font-bold text-purple-500" id="stat-videos">
+        0
+       </div>
+       <div class="text-slate-600 text-sm font-medium">
+        <span class="stats-videos">Videos Published</span>
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center border border-purple-300/50 shadow-md">
+       <div class="text-3xl font-bold text-purple-500" id="stat-votes">
+        0
+       </div>
+       <div class="text-slate-600 text-sm font-medium">
+        <span class="stats-votes">Total Votes</span>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="profiles-section" class="py-12 px-4">
+     <div class="max-w-7xl mx-auto">
+      <h3 class="text-3xl font-black mb-8 text-center"><span class="bg-gradient-to-r from-purple-600 to-purple-500 bg-clip-text text-transparent">⭐ <span class="home-featured">Featured Talents</span></span></h3>
+      <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Profiles will be loaded here -->
+      </div>
+      <div id="no-profiles" class="text-center py-16 hidden">
+       <div class="text-6xl mb-4">
+        🎭
+       </div>
+       <p class="text-xl text-purple-500 font-bold"><span class="home-no-talents">No talents registered yet</span></p>
+       <p class="text-purple-500/70 mt-2"><span class="home-be-first">Be the first to share your talent!</span></p>
+      </div>
+     </div>
+    </section>
+   </div><!-- Search Page -->
+   <div id="search-page" class="page hidden">
+    <div class="max-w-5xl mx-auto py-12 px-4">
+     <div class="mb-8">
+      <h2 class="text-3xl font-bold mb-6 text-center text-purple-600">🔍 <span class="search-title">Search for Talent</span></h2><!-- Search Tabs -->
+      <div class="flex gap-2 mb-6 border-b border-purple-200"><button class="search-tab active" data-tab="text-search">🔤 <span class="search-tab-text">By Name</span></button> <button class="search-tab" data-tab="voice-search">🎤 <span class="search-tab-voice">Voice Search</span></button>
+      </div><!-- Text Search Tab -->
+      <div id="text-search" class="search-tab-content">
+       <div class="card-gradient rounded-2xl p-6 border border-purple-300/50 shadow-lg">
+        <div class="flex gap-3 mb-6 flex-wrap"><input type="text" id="search-input" placeholder="Search by name or talent..." class="flex-1 min-w-xs px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900"> <select id="search-talent" class="px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900"> <option value="">All Talents</option> <option value="🎨">🎨 Drawing &amp; Arts</option> <option value="🎵">🎵 Music &amp; Singing</option> <option value="💻">💻 Programming &amp; Tech</option> <option value="📝">📝 Writing &amp; Poetry</option> <option value="🎭">🎭 Acting &amp; Theater</option> <option value="📷">📷 Photography</option> <option value="⚽">⚽ Sports</option> <option value="🔬">🔬 Science &amp; Inventions</option> <option value="🎮">🎮 Gaming</option> <option value="🍳">🍳 Cooking</option> </select>
+        </div>
+       </div>
+      </div><!-- Voice Search Tab -->
+      <div id="voice-search" class="search-tab-content hidden">
+       <div class="card-gradient rounded-2xl p-6 border border-purple-300/50 shadow-lg">
+        <div class="flex flex-col items-center gap-4">
+         <div class="audio-player w-full max-w-md">
+          <div class="flex items-center justify-between gap-4"><button id="voice-search-btn" class="audio-button flex-1"> 🎤 <span class="voice-start">Start Listening</span> </button> <button id="voice-stop-btn" class="audio-button flex-1 hidden" disabled> ⏹️ <span class="voice-stop">Stop</span> </button>
+          </div>
+          <div id="voice-status" class="text-center mt-4 text-sm text-slate-600"></div>
+          <div id="voice-transcript" class="mt-4 p-3 bg-white rounded-lg border border-purple-200 text-slate-900 min-h-12 hidden"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Results loaded dynamically -->
+     </div>
+     <div id="no-search-results" class="text-center py-16 hidden">
+      <div class="text-6xl mb-4">
+       🔎
+      </div>
+      <p class="text-xl text-purple-500 font-bold"><span class="search-no-results">No results found</span></p>
+      <p class="text-purple-500/70 mt-2"><span class="search-try">Try different keywords</span></p>
+     </div>
+    </div>
+   </div><!-- Create Profile Page -->
+   <div id="create-profile-page" class="page hidden">
+    <div class="max-w-2xl mx-auto py-12 px-4">
+     <div class="card-gradient rounded-3xl p-8 border border-purple-300/50 glow-effect shadow-2xl">
+      <h2 class="text-2xl font-bold mb-6 text-center bg-gradient-to-r from-purple-600 to-purple-500 bg-clip-text text-transparent">✨ <span class="profile-title">Create Profile</span></h2>
+      <form id="profile-form" class="space-y-5">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-name">Full Name</span></label> <input type="text" id="input-name" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900" placeholder="Enter your name">
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-password">Set Password</span></label> <input type="password" id="input-password" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900" placeholder="Enter a password for your profile">
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-talent">Your Talent</span></label> <select id="input-talent" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900"> <option value="">Select your talent</option> <option value="🎨">🎨 Drawing &amp; Arts</option> <option value="🎵">🎵 Music &amp; Singing</option> <option value="💻">💻 Programming &amp; Tech</option> <option value="📝">📝 Writing &amp; Poetry</option> <option value="🎭">🎭 Acting &amp; Theater</option> <option value="📷">📷 Photography</option> <option value="⚽">⚽ Sports</option> <option value="🔬">🔬 Science &amp; Inventions</option> <option value="🎮">🎮 Gaming</option> <option value="🍳">🍳 Cooking</option> </select>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-grade">Grade Level</span></label> <select id="input-grade" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900"> <option value="">Select</option> <option value="Elementary">Elementary</option> <option value="Middle">Middle</option> <option value="High">High School</option> <option value="University">University</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-class">Class/Year</span></label> <input type="text" id="input-class" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900" placeholder="Grade 10">
+        </div>
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="profile-about">About You</span></label> <textarea id="input-bio" rows="3" class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900 resize-none" placeholder="Tell us more..."></textarea>
+       </div><button type="submit" id="submit-profile-btn" class="w-full py-4 rounded-xl primary-gradient font-bold text-lg text-white transition-all hover:opacity-90 disabled:opacity-50 shadow-lg"> 🎉 <span class="profile-create">Create Profile</span> </button>
+      </form>
+     </div>
+    </div>
+   </div><!-- Profile View Page -->
+   <div id="profile-view-page" class="page hidden">
+    <div class="max-w-4xl mx-auto py-8 px-4">
+     <div id="profile-header" class="card-gradient rounded-3xl p-8 border border-purple-300/50 mb-8 shadow-lg"><!-- Content loaded dynamically -->
+     </div>
+     <div id="add-video-section" class="card-gradient rounded-2xl p-6 border border-purple-300/50 mb-8 hidden shadow-md">
+      <h3 class="text-lg font-bold mb-4 text-purple-600">🎬 <span class="video-add">Add New Video</span></h3>
+      <div class="flex gap-2 mb-6 border-b border-purple-200"><button type="button" class="video-tab-btn active px-4 py-2 font-bold text-purple-600 border-b-2 border-purple-600 transition-all" data-tab="link">🔗 <span class="video-link">Link</span></button> <button type="button" class="video-tab-btn px-4 py-2 font-bold text-slate-600 transition-all" data-tab="upload">📤 <span class="video-upload">Upload</span></button>
+      </div>
+      <form id="video-form" class="space-y-4">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="video-title">Video Title</span></label> <input type="text" id="video-title" required class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900">
+       </div>
+       <div id="link-tab" class="video-tab-content space-y-4">
+        <div><label class="block text-sm font-medium text-slate-700 mb-2"><span class="video-url">Video URL</span></label> <input type="url" id="video-url" class="w-full px-4 py-3 rounded-xl bg-white border border-purple-300/50 focus:border-purple-500 outline-none transition-all text-slate-900" placeholder="https://youtube.com/...">
+         <p class="text-xs text-slate-500 mt-2"><span class="video-supports">Supports YouTube, Vimeo, and other video links</span></p>
+        </div>
+       </div>
+       <div id="upload-tab" class="video-tab-content hidden space-y-4">
+        <div class="border-2 border-dashed border-purple-300 rounded-xl p-8 text-center cursor-pointer hover:bg-purple-50 transition-all" id="upload-area"><input type="file" id="video-file" accept="video/*" class="hidden" required>
+         <div class="flex flex-col items-center">
+          <div class="text-4xl mb-3">
+           📤
+          </div>
+          <p class="font-semibold text-slate-900 mb-1"><span class="video-drag">Drag video here or click</span></p>
+          <p class="text-sm text-slate-600"><span class="video-format">MP4, WebM, MOV (up to 100MB)</span></p>
+         </div>
+        </div>
+        <div id="upload-progress" class="hidden">
+         <div class="flex items-center gap-3 mb-2">
+          <div class="flex-1">
+           <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full primary-gradient transition-all" style="width: 0%"></div>
+           </div>
+          </div><span id="upload-percent" class="text-sm font-bold text-purple-600">0%</span>
+         </div>
+         <p id="upload-status" class="text-sm text-slate-600"><span class="video-uploading">Uploading...</span></p>
+        </div>
+        <div id="file-info" class="hidden bg-purple-100 rounded-xl p-4">
+         <p class="text-sm font-medium text-purple-900">✅ <span class="video-selected">File selected:</span> <span id="file-display"></span></p>
+         <p id="file-size" class="text-xs text-purple-700 mt-1"></p>
+        </div>
+       </div><button type="submit" id="submit-video-btn" class="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 font-bold text-white transition-all hover:opacity-90 disabled:opacity-50 shadow-md"> ➕ <span class="video-submit">Add Video</span> </button>
+      </form>
+     </div>
+     <div id="videos-section">
+      <h3 class="text-xl font-bold mb-6 text-purple-600">🎬 <span class="video-videos">Videos</span></h3>
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Videos loaded dynamically -->
+      </div>
+      <div id="no-videos" class="text-center py-12 hidden">
+       <div class="text-5xl mb-3">
+        🎬
+       </div>
+       <p class="text-slate-600 font-semibold"><span class="video-no">No videos yet</span></p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Video View Modal -->
+   <div id="video-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeVideoModal()"></div>
+    <div class="relative h-full flex items-center justify-center p-4">
+     <div class="card-gradient rounded-3xl w-full max-w-3xl max-h-[90%] overflow-auto border border-purple-300/50 shadow-2xl">
+      <div class="p-6">
+       <div class="flex justify-between items-start mb-4">
+        <h3 id="modal-video-title" class="text-xl font-bold text-slate-900"></h3><button onclick="closeVideoModal()" class="text-slate-600 hover:text-slate-900 text-2xl">×</button>
+       </div>
+       <div id="modal-video-container" class="aspect-video bg-slate-200 rounded-xl mb-6 overflow-hidden shadow-md"><!-- Video iframe or embed -->
+       </div>
+       <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-4"><button id="modal-vote-btn" class="vote-btn flex items-center gap-2 px-5 py-2 rounded-full secondary-gradient text-white font-bold transition-all shadow-md"> ❤️ <span id="modal-vote-count">0</span> </button>
+        </div>
+        <p id="modal-video-owner" class="text-slate-600 text-sm"></p>
+       </div>
+       <div class="border-t border-purple-200 pt-6">
+        <h4 class="font-bold mb-4 text-purple-600">💬 <span class="comments-title">Comments</span></h4>
+        <form id="comment-form" class="flex gap-3 mb-6"><input type="text" id="commenter-name" required class="flex-shrink-0 w-28 px-3 py-2 rounded-lg bg-white border border-purple-300/50 text-sm text-slate-900" placeholder="Your name"> <input type="text" id="comment-text" required class="flex-1 px-4 py-2 rounded-lg bg-white border border-purple-300/50 text-slate-900" placeholder="Write a comment..."> <button type="submit" id="submit-comment-btn" class="px-4 py-2 rounded-lg primary-gradient text-white font-medium transition-all hover:opacity-90 disabled:opacity-50"><span class="comments-send">Send</span></button>
+        </form>
+        <div id="comments-list" class="space-y-3 max-h-60 overflow-auto"><!-- Comments loaded dynamically -->
+        </div>
+        <div id="no-comments" class="text-center py-6 text-slate-500 hidden"><span class="comments-no">No comments yet. Be the first!</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden">
+    <div class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-medium shadow-lg"><span id="toast-message"></span>
+    </div>
+   </div><!-- Loading Overlay -->
+   <div id="loading-overlay" class="fixed inset-0 z-50 bg-slate-900/80 flex items-center justify-center hidden">
+    <div class="text-center">
+     <div class="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+     <p class="text-white"><span class="loading-text">Loading...</span></p>
+    </div>
+   </div>
+  </div>
+  <script>
+    let currentLanguage = 'en';
+    let recognition = null;
+    let isListening = false;
+
+    // Initialize Web Speech API
+    function initializeVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+        
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById('voice-search-btn').classList.add('hidden');
+          document.getElementById('voice-stop-btn').classList.remove('hidden');
+          document.getElementById('voice-status').textContent = currentLanguage === 'ar' ? 'جاري الاستماع...' : 'Listening...';
+          document.getElementById('voice-status').style.color = '#7c3aed';
+        };
+
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          
+          document.getElementById('voice-transcript').textContent = transcript;
+          document.getElementById('voice-transcript').classList.remove('hidden');
+          
+          // Auto-search with voice transcript
+          performVoiceSearch(transcript);
+        };
+
+        recognition.onerror = (event) => {
+          document.getElementById('voice-status').textContent = `${currentLanguage === 'ar' ? 'خطأ:' : 'Error:'} ${event.error}`;
+          document.getElementById('voice-status').style.color = '#ef4444';
+          document.getElementById('voice-search-btn').classList.remove('hidden');
+          document.getElementById('voice-stop-btn').classList.add('hidden');
+          isListening = false;
+        };
+
+        recognition.onend = () => {
+          document.getElementById('voice-search-btn').classList.remove('hidden');
+          document.getElementById('voice-stop-btn').classList.add('hidden');
+          isListening = false;
+        };
+      } else {
+        document.getElementById('voice-search-btn').disabled = true;
+        document.getElementById('voice-status').textContent = currentLanguage === 'ar' ? 'لا يدعم متصفحك البحث الصوتي' : 'Voice search not supported in your browser';
+      }
+    }
+
+    function startVoiceSearch() {
+      if (recognition && !isListening) {
+        recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+        document.getElementById('voice-transcript').textContent = '';
+        recognition.start();
+      }
+    }
+
+    function stopVoiceSearch() {
+      if (recognition && isListening) {
+        recognition.stop();
+      }
+    }
+
+    function performVoiceSearch(transcript) {
+      const resultsContainer = document.getElementById('search-results');
+      const noResults = document.getElementById('no-search-results');
+      
+      if (!transcript.trim()) {
+        resultsContainer.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      const profiles = getProfiles();
+      const results = profiles.filter(profile => 
+        profile.name.toLowerCase().includes(transcript.toLowerCase()) ||
+        profile.talent.toLowerCase().includes(transcript.toLowerCase())
+      );
+
+      renderSearchResults(results);
+    }
+
+    const translations = {
+      en: {
+        'login-title': 'ETQAN GOT TALENT',
+        'login-subtitle': '🎭 Showcase Your Talent to the World',
+        'login-email': 'Email Address',
+        'login-password': 'Password',
+        'login-btn-text': 'Login',
+        'login-or': 'Or',
+        'login-register': 'Create New Account',
+        'login-secure': 'Your account is protected with encryption',
+        'email-error': 'Invalid email',
+        'password-error': 'Incorrect password',
+        'register-title': 'Create Account',
+        'register-name': 'Full Name',
+        'register-email': 'Email Address',
+        'register-password': 'Password',
+        'register-strength': 'Password strength:',
+        'register-confirm': 'Confirm Password',
+        'register-btn-text': 'Create Account',
+        'register-have': 'Already have an account?',
+        'register-login': 'Login',
+        'register-or': 'Or',
+        'register-guest': 'Browse as Guest',
+        'home-subtitle': 'Show Your Talent • Create & Learn • Join the Community',
+        'home-start': 'Get Started',
+        'home-browse': 'Browse Talents',
+        'stats-talents': 'Talents Registered',
+        'stats-videos': 'Videos Published',
+        'stats-votes': 'Total Votes',
+        'home-featured': 'Featured Talents',
+        'home-no-talents': 'No talents registered yet',
+        'home-be-first': 'Be the first to share your talent!',
+        'search-title': 'Search for Talent',
+        'search-tab-text': 'By Name',
+        'search-tab-voice': 'Voice Search',
+        'search-all': 'All Talents',
+        'search-art': 'Drawing & Arts',
+        'search-music': 'Music & Singing',
+        'search-tech': 'Programming & Tech',
+        'search-writing': 'Writing & Poetry',
+        'search-acting': 'Acting & Theater',
+        'search-photo': 'Photography',
+        'search-sports': 'Sports',
+        'search-science': 'Science & Inventions',
+        'search-gaming': 'Gaming',
+        'search-cooking': 'Cooking',
+        'search-no-results': 'No results found',
+        'search-try': 'Try different keywords',
+        'voice-start': 'Start Listening',
+        'voice-stop': 'Stop',
+        'profile-title': 'Create Profile',
+        'profile-name': 'Full Name',
+        'profile-password': 'Set Password',
+        'profile-talent': 'Your Talent',
+        'profile-select-talent': 'Select your talent',
+        'profile-grade': 'Grade Level',
+        'profile-select': 'Select',
+        'profile-elem': 'Elementary',
+        'profile-middle': 'Middle',
+        'profile-high': 'High School',
+        'profile-uni': 'University',
+        'profile-class': 'Class/Year',
+        'profile-about': 'About You',
+        'profile-create': 'Create Profile',
+        'video-add': 'Add New Video',
+        'video-link': 'Link',
+        'video-upload': 'Upload',
+        'video-title': 'Video Title',
+        'video-url': 'Video URL',
+        'video-supports': 'Supports YouTube, Vimeo, and other video links',
+        'video-drag': 'Drag video here or click',
+        'video-format': 'MP4, WebM, MOV (up to 100MB)',
+        'video-uploading': 'Uploading...',
+        'video-selected': 'File selected:',
+        'video-submit': 'Add Video',
+        'video-videos': 'Videos',
+        'video-no': 'No videos yet',
+        'comments-title': 'Comments',
+        'comments-send': 'Send',
+        'comments-no': 'No comments yet. Be the first!',
+        'nav-text-home': 'Home',
+        'nav-text-search': 'Search',
+        'nav-text-create': 'Create',
+        'nav-text-logout': 'Logout',
+        'loading-text': 'Loading...',
+        'name-error': 'Name too short (min 3 characters)',
+        'reg-email-error': 'Email already registered',
+        'confirm-error': 'Passwords don\'t match',
+        'strength-label-weak': 'Weak',
+        'strength-label-fair': 'Fair',
+        'strength-label-good': 'Good',
+        'strength-label-strong': 'Strong ✅'
+      },
+      ar: {
+        'login-title': 'اتقان قوت تالنت',
+        'login-subtitle': '🎭 شارك موهبتك مع العالم',
+        'login-email': 'البريد الإلكتروني',
+        'login-password': 'كلمة المرور',
+        'login-btn-text': 'دخول',
+        'login-or': 'أم',
+        'login-register': 'إنشاء حساب جديد',
+        'login-secure': 'حسابك محمي بالتشفير الآمن',
+        'email-error': 'البريد غير صحيح',
+        'password-error': 'كلمة المرور غير صحيحة',
+        'register-title': 'إنشاء حساب جديد',
+        'register-name': 'اسمك الكامل',
+        'register-email': 'البريد الإلكتروني',
+        'register-password': 'كلمة المرور',
+        'register-strength': 'قوة كلمة المرور:',
+        'register-confirm': 'تأكيد كلمة المرور',
+        'register-btn-text': 'إنشاء الحساب',
+        'register-have': 'لديك حساب بالفعل؟',
+        'register-login': 'دخول',
+        'register-or': 'أم',
+        'register-guest': 'تصفح كزائر',
+        'home-subtitle': 'شارك موهبتك • ابدع وتعلم • انضم للمجتمع',
+        'home-start': 'ابدأ الآن',
+        'home-browse': 'تصفح المواهب',
+        'stats-talents': 'موهبة مسجلة',
+        'stats-videos': 'فيديو منشور',
+        'stats-votes': 'إجمالي التصويتات',
+        'home-featured': 'المواهب المميزة',
+        'home-no-talents': 'لا توجد مواهب مسجلة بعد',
+        'home-be-first': 'كن أول من يشارك موهبته!',
+        'search-title': 'ابحث عن موهبة',
+        'search-tab-text': 'البحث بالاسم',
+        'search-tab-voice': 'البحث الصوتي',
+        'search-all': 'كل المواهب',
+        'search-art': 'الرسم والفنون',
+        'search-music': 'الموسيقى والغناء',
+        'search-tech': 'البرمجة والتقنية',
+        'search-writing': 'الكتابة والشعر',
+        'search-acting': 'التمثيل والمسرح',
+        'search-photo': 'التصوير',
+        'search-sports': 'الرياضة',
+        'search-science': 'العلوم والاختراعات',
+        'search-gaming': 'الألعاب الإلكترونية',
+        'search-cooking': 'الطبخ',
+        'search-no-results': 'لا توجد نتائج للبحث',
+        'search-try': 'جرب كلمات مفتاحية مختلفة',
+        'voice-start': 'ابدأ الاستماع',
+        'voice-stop': 'إيقاف',
+        'profile-title': 'إنشاء بروفايل جديد',
+        'profile-name': 'الاسم الكامل',
+        'profile-password': 'اختر كلمة مرور',
+        'profile-talent': 'موهبتك',
+        'profile-select-talent': 'اختر موهبتك',
+        'profile-grade': 'المرحلة الدراسية',
+        'profile-select': 'اختر',
+        'profile-elem': 'ابتدائي',
+        'profile-middle': 'إعدادي',
+        'profile-high': 'ثانوي',
+        'profile-uni': 'جامعي',
+        'profile-class': 'الصف / السنة',
+        'profile-about': 'نبذة عنك',
+        'profile-create': 'إنشاء البروفايل',
+        'video-add': 'إضافة فيديو جديد',
+        'video-link': 'رابط',
+        'video-upload': 'تحميل',
+        'video-title': 'عنوان الفيديو',
+        'video-url': 'رابط الفيديو',
+        'video-supports': 'يدعم YouTube و Vimeo وروابط الفيديو الأخرى',
+        'video-drag': 'اسحب الفيديو هنا أو اضغط',
+        'video-format': 'ملفات MP4, WebM, MOV وغيره (حتى 100MB)',
+        'video-uploading': 'جاري التحميل...',
+        'video-selected': 'تم اختيار الملف:',
+        'video-submit': 'إضافة الفيديو',
+        'video-videos': 'الفيديوهات',
+        'video-no': 'لا توجد فيديوهات بعد',
+        'comments-title': 'التعليقات',
+        'comments-send': 'إرسال',
+        'comments-no': 'لا توجد تعليقات بعد. كن أول من يعلق!',
+        'nav-text-home': 'الرئيسية',
+        'nav-text-search': 'بحث',
+        'nav-text-create': 'إنشاء',
+        'nav-text-logout': 'تسجيل خروج',
+        'loading-text': 'جاري التحميل...',
+        'name-error': 'الاسم قصير جداً (3 أحرف على الأقل)',
+        'reg-email-error': 'هذا البريد مسجل بالفعل',
+        'confirm-error': 'كلمات المرور غير متطابقة',
+        'strength-label-weak': 'ضعيفة',
+        'strength-label-fair': 'متوسطة',
+        'strength-label-good': 'جيدة',
+        'strength-label-strong': 'قوية جداً ✅'
+      }
+    };
+
+    function t(key) {
+      return translations[currentLanguage][key] || key;
+    }
+
+    function updateTranslations() {
+      document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+      if (recognition) {
+        recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+      }
+      document.querySelectorAll('[class*="nav-text-"], [class*="login-"], [class*="register-"], [class*="home-"], [class*="search-"], [class*="profile-"], [class*="video-"], [class*="comments-"], [class*="stats-"], [class*="loading-"], [class*="voice-"]').forEach(el => {
+        Object.keys(el.classList).forEach(classIndex => {
+          const className = el.classList[classIndex];
+          if (translations[currentLanguage][className]) {
+            el.textContent = t(className);
+          }
+        });
+      });
+
+      const errorElements = {
+        'email-error': '#email-error',
+        'password-error': '#password-error',
+        'name-error': '#name-error',
+        'reg-email-error': '#reg-email-error',
+        'confirm-error': '#confirm-error'
+      };
+
+      Object.entries(errorElements).forEach(([key, selector]) => {
+        const el = document.querySelector(selector);
+        if (el && el.textContent) el.textContent = t(key);
+      });
+
+      document.getElementById('search-input').placeholder = currentLanguage === 'ar' ? 'ابحث بالاسم أو الموهبة...' : 'Search by name or talent...';
+      document.getElementById('input-name').placeholder = currentLanguage === 'ar' ? 'أدخل اسمك' : 'Enter your name';
+      document.getElementById('input-password').placeholder = currentLanguage === 'ar' ? 'أدخل كلمة مرور للبروفايل' : 'Enter a password for your profile';
+      document.getElementById('input-class').placeholder = currentLanguage === 'ar' ? 'الصف 3' : 'Grade 10';
+      document.getElementById('input-bio').placeholder = currentLanguage === 'ar' ? 'أخبرنا المزيد...' : 'Tell us more...';
+      document.getElementById('video-title').placeholder = currentLanguage === 'ar' ? 'عنوان الفيديو' : 'Video Title';
+      document.getElementById('video-url').placeholder = currentLanguage === 'ar' ? 'https://youtube.com/...' : 'https://youtube.com/...';
+      document.getElementById('commenter-name').placeholder = currentLanguage === 'ar' ? 'اسمك' : 'Your name';
+      document.getElementById('comment-text').placeholder = currentLanguage === 'ar' ? 'اكتب تعليقك...' : 'Write a comment...';
+    }
+
+    function switchLanguage(lang) {
+      currentLanguage = lang;
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-ar').classList.toggle('active', lang === 'ar');
+      updateTranslations();
+    }
+
+    let allData = [];
+    let currentProfileId = null;
+    let currentVideoId = null;
+    let currentUser = null;
+
+    function togglePasswordVisibility(inputId, toggleId) {
+      const input = document.getElementById(inputId);
+      const toggle = document.getElementById(toggleId);
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        toggle.textContent = '👁️‍🗨️';
+      } else {
+        input.type = 'password';
+        toggle.textContent = '👁️';
+      }
+    }
+
+    function checkPasswordStrength() {
+      const password = document.getElementById('register-password').value;
+      const bar = document.getElementById('strength-bar');
+      const label = document.getElementById('strength-label');
+      
+      let strength = 0;
+      const checks = {
+        length: password.length >= 8,
+        upper: /[A-Z]/.test(password),
+        lower: /[a-z]/.test(password),
+        number: /\d/.test(password),
+        special: /[!@#$%^&*]/.test(password)
+      };
+      
+      strength = Object.values(checks).filter(Boolean).length;
+      
+      bar.classList.remove('strength-weak', 'strength-fair', 'strength-good', 'strength-strong');
+      
+      if (strength <= 2) {
+        bar.classList.add('strength-weak');
+        label.textContent = t('strength-label-weak');
+      } else if (strength === 3) {
+        bar.classList.add('strength-fair');
+        label.textContent = t('strength-label-fair');
+      } else if (strength === 4) {
+        bar.classList.add('strength-good');
+        label.textContent = t('strength-label-good');
+      } else {
+        bar.classList.add('strength-strong');
+        label.textContent = t('strength-label-strong');
+      }
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    function performSearch() {
+      const searchInput = document.getElementById('search-input').value.toLowerCase();
+      const searchTalent = document.getElementById('search-talent').value;
+      const profiles = getProfiles();
+      
+      const results = profiles.filter(profile => {
+        const matchName = profile.name.toLowerCase().includes(searchInput);
+        const matchTalent = !searchTalent || profile.talent.includes(searchTalent);
+        return matchName && matchTalent;
+      });
+
+      renderSearchResults(results);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(page + '-page').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function logout() {
+      const msg = currentLanguage === 'ar' ? 'هل تريد تسجيل الخروج؟' : 'Are you sure you want to logout?';
+      if (confirm(msg)) {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        document.getElementById('nav-buttons').classList.add('hidden');
+        showPage('login');
+        const toastMsg = currentLanguage === 'ar' ? 'تم تسجيل الخروج بنجاح 👋' : 'Logged out successfully 👋';
+        showToast(toastMsg);
+      }
+    }
+
+    function loginAsGuest() {
+      currentUser = {
+        id: 'guest_' + Date.now(),
+        name: 'Guest',
+        is_guest: true
+      };
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      document.getElementById('nav-buttons').classList.remove('hidden');
+      showPage('home');
+      const msg = currentLanguage === 'ar' ? 'أهلاً وسهلاً! أنت الآن تتصفح كزائر 👀' : 'Welcome! You are now browsing as a guest 👀';
+      showToast(msg);
+    }
+
+    function getProfiles() {
+      return allData.filter(d => d.type === 'profile');
+    }
+
+    function getVideos(userId) {
+      return allData.filter(d => d.type === 'video' && d.user_id === userId);
+    }
+
+    function getComments(videoId) {
+      return allData.filter(d => d.type === 'comment' && d.video_id === videoId);
+    }
+
+    function getTotalVotes() {
+      return allData.filter(d => d.type === 'video').reduce((sum, v) => sum + (v.votes || 0), 0);
+    }
+
+    function renderStats() {
+      const profiles = getProfiles();
+      const videos = allData.filter(d => d.type === 'video');
+      document.getElementById('stat-profiles').textContent = profiles.length;
+      document.getElementById('stat-videos').textContent = videos.length;
+      document.getElementById('stat-votes').textContent = getTotalVotes();
+    }
+
+    function renderProfiles() {
+      const profiles = getProfiles();
+      const grid = document.getElementById('profiles-grid');
+      const noProfiles = document.getElementById('no-profiles');
+
+      if (profiles.length === 0) {
+        grid.innerHTML = '';
+        noProfiles.classList.remove('hidden');
+        return;
+      }
+
+      noProfiles.classList.add('hidden');
+      
+      profiles.forEach(profile => {
+        const videos = getVideos(profile.user_id);
+        const totalVotes = videos.reduce((sum, v) => sum + (v.votes || 0), 0);
+        
+        let card = document.querySelector(`[data-id="${profile.__backendId}"]`);
+        if (card) {
+          card.querySelector('.vote-count').textContent = totalVotes;
+          card.querySelector('.video-count').textContent = videos.length;
+        } else {
+          card = document.createElement('div');
+          card.dataset.id = profile.__backendId;
+          card.className = 'card-gradient rounded-2xl p-6 border border-purple-300/50 cursor-pointer video-card transition-all duration-300 shadow-md';
+          card.onclick = () => viewProfile(profile.user_id);
+          card.innerHTML = `
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center text-2xl font-bold text-white shadow-md">
+                ${profile.name.charAt(0)}
+              </div>
+              <div class="flex-1">
+                <h4 class="font-bold text-lg text-slate-900">${profile.name}</h4>
+                <p class="text-purple-600 font-semibold">${profile.talent}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-600 mb-3">
+              <span>📚 ${profile.grade}</span>
+              <span>•</span>
+              <span>${profile.school_class}</span>
+            </div>
+            ${profile.bio ? `<p class="text-slate-600 text-sm mb-4 line-clamp-2">${profile.bio}</p>` : ''}
+            <div class="flex items-center justify-between pt-4 border-t border-purple-200">
+              <div class="flex items-center gap-4 text-sm">
+                <span class="text-purple-500">❤️ <span class="vote-count">${totalVotes}</span></span>
+                <span class="text-purple-600">🎬 <span class="video-count">${videos.length}</span></span>
+              </div>
+              <span class="text-purple-600 text-sm font-medium">${currentLanguage === 'ar' ? 'عرض ←' : 'View →'}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function renderSearchResults(results) {
+      const resultsContainer = document.getElementById('search-results');
+      const noResults = document.getElementById('no-search-results');
+
+      if (results.length === 0) {
+        resultsContainer.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      resultsContainer.innerHTML = results.map(profile => {
+        const videos = getVideos(profile.user_id);
+        const totalVotes = videos.reduce((sum, v) => sum + (v.votes || 0), 0);
+        
+        return `
+          <div class="card-gradient rounded-2xl p-6 border border-purple-300/50 cursor-pointer video-card transition-all duration-300 hover:shadow-lg" onclick="viewProfile('${profile.user_id}')">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center text-2xl font-bold text-white shadow-md">
+                ${profile.name.charAt(0)}
+              </div>
+              <div class="flex-1">
+                <h4 class="font-bold text-lg text-slate-900">${profile.name}</h4>
+                <p class="text-purple-600 font-semibold">${profile.talent}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-600 mb-3">
+              <span>📚 ${profile.grade}</span>
+              <span>•</span>
+              <span>${profile.school_class}</span>
+            </div>
+            ${profile.bio ? `<p class="text-slate-600 text-sm mb-4 line-clamp-2">${profile.bio}</p>` : ''}
+            <div class="flex items-center justify-between pt-4 border-t border-purple-200">
+              <div class="flex items-center gap-4 text-sm">
+                <span class="text-purple-500">❤️ ${totalVotes}</span>
+                <span class="text-purple-600">🎬 ${videos.length}</span>
+              </div>
+              <span class="text-purple-600 text-sm font-medium">${currentLanguage === 'ar' ? 'عرض ←' : 'View →'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function viewProfile(userId) {
+      currentProfileId = userId;
+      const profile = getProfiles().find(p => p.user_id === userId);
+      if (!profile) return;
+
+      const videos = getVideos(userId);
+      const totalVotes = videos.reduce((sum, v) => sum + (v.votes || 0), 0);
+
+      document.getElementById('profile-header').innerHTML = `
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <div class="w-24 h-24 rounded-2xl primary-gradient flex items-center justify-center text-4xl font-bold text-white glow-effect shadow-lg">
+            ${profile.name.charAt(0)}
+          </div>
+          <div class="flex-1 text-center md:text-right">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">${profile.name}</h2>
+            <p class="text-xl text-purple-600 font-bold mb-2">${profile.talent}</p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-3 text-sm text-slate-600">
+              <span class="px-3 py-1 rounded-full bg-purple-100">📚 ${profile.grade}</span>
+              <span class="px-3 py-1 rounded-full bg-purple-100">🎓 ${profile.school_class}</span>
+            </div>
+            ${profile.bio ? `<p class="mt-4 text-slate-700">${profile.bio}</p>` : ''}
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-purple-500">${totalVotes}</div>
+            <div class="text-sm text-slate-600 font-semibold">${currentLanguage === 'ar' ? 'إجمالي التصويتات' : 'Total Votes'}</div>
+          </div>
+        </div>
+        ${currentUser && currentUser.id === userId ? `
+          <div class="mt-6 flex justify-center md:justify-end">
+            <button onclick="toggleAddVideo()" class="px-6 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold transition-all hover:opacity-90 shadow-md">
+              ➕ ${currentLanguage === 'ar' ? 'إضافة فيديو' : 'Add Video'}
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      renderVideos(userId);
+      showPage('profile-view');
+    }
+
+    function toggleAddVideo() {
+      document.getElementById('add-video-section').classList.toggle('hidden');
+    }
+
+    function renderVideos(userId) {
+      const videos = getVideos(userId);
+      const grid = document.getElementById('videos-grid');
+      const noVideos = document.getElementById('no-videos');
+
+      if (videos.length === 0) {
+        grid.innerHTML = '';
+        noVideos.classList.remove('hidden');
+        return;
+      }
+
+      noVideos.classList.add('hidden');
+
+      videos.forEach(video => {
+        const comments = getComments(video.user_id + '_' + video.video_title);
+        
+        let card = document.querySelector(`[data-video-id="${video.__backendId}"]`);
+        if (card) {
+          card.querySelector('.vote-count').textContent = video.votes || 0;
+          card.querySelector('.comment-count').textContent = comments.length;
+        } else {
+          card = document.createElement('div');
+          card.dataset.videoId = video.__backendId;
+          card.className = 'card-gradient rounded-xl overflow-hidden border border-purple-300/50 video-card transition-all duration-300 cursor-pointer shadow-md';
+          card.onclick = () => openVideoModal(video);
+          
+          const thumbnail = getYouTubeThumbnail(video.video_url);
+          
+          card.innerHTML = `
+            <div class="aspect-video bg-purple-100 relative overflow-hidden">
+              ${thumbnail ? 
+                `<img src="${thumbnail}" alt="${video.video_title}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                 <div class="absolute inset-0 items-center justify-center text-5xl bg-purple-100" style="display:none;">🎬</div>` :
+                `<div class="absolute inset-0 flex items-center justify-center text-5xl">🎬</div>`
+              }
+              <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                  <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold text-slate-900 mb-2 line-clamp-1">${video.video_title}</h4>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-purple-500">❤️ <span class="vote-count">${video.votes || 0}</span></span>
+                <span class="text-slate-600">💬 <span class="comment-count">${comments.length}</span></span>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function getYouTubeThumbnail(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?\s]+)/);
+      return match ? `https://img.youtube.com/vi/${match[1]}/mqdefault.jpg` : null;
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?\s]+)/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function openVideoModal(video) {
+      currentVideoId = video.__backendId;
+      const profile = getProfiles().find(p => p.user_id === video.user_id);
+      
+      document.getElementById('modal-video-title').textContent = video.video_title;
+      document.getElementById('modal-vote-count').textContent = video.votes || 0;
+      document.getElementById('modal-video-owner').textContent = profile ? `${currentLanguage === 'ar' ? 'بواسطة:' : 'By:'} ${profile.name}` : '';
+      
+      const container = document.getElementById('modal-video-container');
+      
+      if (video.video_data) {
+        container.innerHTML = `<video src="${video.video_data}" class="w-full h-full" controls playsinline></video>`;
+      } else {
+        const embedUrl = getYouTubeEmbedUrl(video.video_url);
+        
+        if (embedUrl) {
+          container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          container.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center bg-purple-100">
+              <div class="text-5xl mb-4">🎬</div>
+              <a href="${video.video_url}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl primary-gradient text-white font-bold hover:opacity-90 transition-opacity">
+                ${currentLanguage === 'ar' ? 'فتح الفيديو' : 'Open Video'}
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('modal-vote-btn').onclick = () => voteForVideo(video);
+      
+      renderComments(video.user_id + '_' + video.video_title);
+      document.getElementById('video-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      currentVideoId = null;
+    }
+
+    function renderComments(videoId) {
+      const comments = getComments(videoId);
+      const list = document.getElementById('comments-list');
+      const noComments = document.getElementById('no-comments');
+
+      if (comments.length === 0) {
+        list.innerHTML = '';
+        noComments.classList.remove('hidden');
+        return;
+      }
+
+      noComments.classList.add('hidden');
+      list.innerHTML = comments.map(c => `
+        <div class="bg-purple-50 rounded-xl p-4 border border-purple-200">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full primary-gradient flex items-center justify-center text-xs font-bold text-white">
+              ${c.commenter_name.charAt(0)}
+            </div>
+            <span class="font-medium text-slate-900">${c.commenter_name}</span>
+          </div>
+          <p class="text-slate-700 text-sm">${c.comment_text}</p>
+        </div>
+      `).join('');
+    }
+
+    function voteForVideo(video) {
+      const btn = document.getElementById('modal-vote-btn');
+      btn.disabled = true;
+      
+      const videoIndex = allData.findIndex(d => d.__backendId === video.__backendId);
+      if (videoIndex !== -1) {
+        allData[videoIndex].votes = (allData[videoIndex].votes || 0) + 1;
+        saveData();
+        document.getElementById('modal-vote-count').textContent = allData[videoIndex].votes;
+        const msg = currentLanguage === 'ar' ? 'تم التصويت بنجاح! ❤️' : 'Vote recorded! ❤️';
+        showToast(msg);
+        renderStats();
+      }
+      
+      btn.disabled = false;
+    }
+
+    // Search Tab Switching
+    document.querySelectorAll('.search-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        
+        document.querySelectorAll('.search-tab-content').forEach(content => content.classList.add('hidden'));
+        document.getElementById(e.currentTarget.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Voice Search Buttons
+    document.getElementById('voice-search-btn').addEventListener('click', startVoiceSearch);
+    document.getElementById('voice-stop-btn').addEventListener('click', stopVoiceSearch);
+
+    // Auth Forms
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      
+      const user = allData.find(d => d.type === 'user' && d.email === email);
+      
+      document.getElementById('email-error').classList.add('hidden');
+      document.getElementById('password-error').classList.add('hidden');
+      
+      if (!user) {
+        document.getElementById('email-error').textContent = t('email-error');
+        document.getElementById('email-error').classList.remove('hidden');
+        return;
+      }
+      
+      if (user.password !== btoa(password)) {
+        document.getElementById('password-error').textContent = t('password-error');
+        document.getElementById('password-error').classList.remove('hidden');
+        return;
+      }
+      
+      currentUser = user;
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      document.getElementById('nav-buttons').classList.remove('hidden');
+      showPage('home');
+      const msg = currentLanguage === 'ar' ? 'أهلاً وسهلاً! 👋' : 'Welcome back! 👋';
+      showToast(msg);
+      e.target.reset();
+    });
+
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('register-name').value.trim();
+      const email = document.getElementById('register-email').value.trim().toLowerCase();
+      const password = document.getElementById('register-password').value;
+      const passwordConfirm = document.getElementById('register-password-confirm').value;
+      
+      document.getElementById('name-error').classList.add('hidden');
+      document.getElementById('reg-email-error').classList.add('hidden');
+      document.getElementById('confirm-error').classList.add('hidden');
+      
+      if (name.length < 3) {
+        document.getElementById('name-error').textContent = t('name-error');
+        document.getElementById('name-error').classList.remove('hidden');
+        return;
+      }
+      
+      if (allData.find(d => d.type === 'user' && d.email === email)) {
+        document.getElementById('reg-email-error').textContent = t('reg-email-error');
+        document.getElementById('reg-email-error').classList.remove('hidden');
+        return;
+      }
+      
+      if (password !== passwordConfirm) {
+        document.getElementById('confirm-error').textContent = t('confirm-error');
+        document.getElementById('confirm-error').classList.remove('hidden');
+        return;
+      }
+      
+      if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[\d!@#$%^&*]/.test(password)) {
+        const msg = currentLanguage === 'ar' ? 'كلمة المرور ضعيفة جداً' : 'Password is too weak';
+        showToast(msg);
+        return;
+      }
+      
+      const newUser = {
+        __backendId: generateId(),
+        type: 'user',
+        id: generateId(),
+        name: name,
+        email: email,
+        password: btoa(password),
+        created_at: new Date().toISOString()
+      };
+      
+      allData.push(newUser);
+      saveData();
+      
+      currentUser = newUser;
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+      document.getElementById('nav-buttons').classList.remove('hidden');
+      showPage('home');
+      const msg = currentLanguage === 'ar' ? 'تم إنشاء الحساب بنجاح! 🎉' : 'Account created successfully! 🎉';
+      showToast(msg);
+      e.target.reset();
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (!currentUser) {
+        const msg = currentLanguage === 'ar' ? 'يجب تسجيل الدخول أولاً' : 'Please login first';
+        showToast(msg);
+        return;
+      }
+      
+      if (allData.filter(d => d.type === 'profile').length >= 999) {
+        const msg = currentLanguage === 'ar' ? 'تم الوصول للحد الأقصى من البروفايلات' : 'Maximum profiles reached';
+        showToast(msg);
+        return;
+      }
+
+      const profile = {
+        __backendId: generateId(),
+        type: 'profile',
+        user_id: currentUser.id,
+        name: document.getElementById('input-name').value.trim(),
+        password: btoa(document.getElementById('input-password').value),
+        talent: document.getElementById('input-talent').value,
+        grade: document.getElementById('input-grade').value,
+        school_class: document.getElementById('input-class').value.trim(),
+        bio: document.getElementById('input-bio').value.trim(),
+        created_at: new Date().toISOString()
+      };
+
+      allData.push(profile);
+      saveData();
+
+      const msg = currentLanguage === 'ar' ? 'تم إنشاء البروفايل بنجاح! 🎉' : 'Profile created successfully! 🎉';
+      showToast(msg);
+      e.target.reset();
+      showPage('home');
+    });
+
+    document.getElementById('video-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (allData.filter(d => d.type === 'video').length >= 999) {
+        const msg = currentLanguage === 'ar' ? 'تم الوصول للحد الأقصى من الفيديوهات' : 'Maximum videos reached';
+        showToast(msg);
+        return;
+      }
+
+      const activeTab = document.querySelector('.video-tab-btn.active').dataset.tab;
+      const videoTitle = document.getElementById('video-title').value.trim();
+      const btn = document.getElementById('submit-video-btn');
+      
+      if (!videoTitle) {
+        const msg = currentLanguage === 'ar' ? 'أدخل عنوان الفيديو' : 'Enter video title';
+        showToast(msg);
+        return;
+      }
+
+      btn.disabled = true;
+
+      if (activeTab === 'link') {
+        const videoUrl = document.getElementById('video-url').value.trim();
+        if (!videoUrl) {
+          const msg = currentLanguage === 'ar' ? 'أدخل رابط الفيديو' : 'Enter video URL';
+          showToast(msg);
+          btn.disabled = false;
+          return;
+        }
+
+        const video = {
+          __backendId: generateId(),
+          type: 'video',
+          user_id: currentProfileId,
+          video_title: videoTitle,
+          video_url: videoUrl,
+          video_data: null,
+          votes: 0,
+          created_at: new Date().toISOString()
+        };
+
+        allData.push(video);
+        saveData();
+        btn.disabled = false;
+
+        const msg = currentLanguage === 'ar' ? 'تم إضافة الفيديو بنجاح! 🎬' : 'Video added successfully! 🎬';
+        showToast(msg);
+        e.target.reset();
+        document.getElementById('add-video-section').classList.add('hidden');
+        renderVideos(currentProfileId);
+      } else {
+        const fileInput = document.getElementById('video-file');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+          const msg = currentLanguage === 'ar' ? 'اختر ملف فيديو' : 'Select a video file';
+          showToast(msg);
+          btn.disabled = false;
+          return;
+        }
+
+        const maxSize = 100 * 1024 * 1024;
+        if (file.size > maxSize) {
+          const msg = currentLanguage === 'ar' ? 'حجم الملف أكبر من 100MB' : 'File size exceeds 100MB limit';
+          showToast(msg);
+          btn.disabled = false;
+          return;
+        }
+
+        const reader = new FileReader();
+        const progressDiv = document.getElementById('upload-progress');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('upload-percent');
+
+        progressDiv.classList.remove('hidden');
+
+        reader.onprogress = (e) => {
+          if (e.lengthComputable) {
+            const percentComplete = (e.loaded / e.total) * 100;
+            progressBar.style.width = percentComplete + '%';
+            progressPercent.textContent = Math.round(percentComplete) + '%';
+          }
+        };
+
+        reader.onload = (e) => {
+          const video = {
+            __backendId: generateId(),
+            type: 'video',
+            user_id: currentProfileId,
+            video_title: videoTitle,
+            video_url: null,
+            video_data: e.target.result,
+            votes: 0,
+            created_at: new Date().toISOString()
+          };
+
+          allData.push(video);
+          saveData();
+          btn.disabled = false;
+          progressDiv.classList.add('hidden');
+          progressBar.style.width = '0%';
+          progressPercent.textContent = '0%';
+
+          const msg = currentLanguage === 'ar' ? 'تم رفع الفيديو بنجاح! 🎬' : 'Video uploaded successfully! 🎬';
+          showToast(msg);
+          e.target.reset();
+          document.getElementById('add-video-section').classList.add('hidden');
+          document.getElementById('file-info').classList.add('hidden');
+          renderVideos(currentProfileId);
+        };
+
+        reader.onerror = () => {
+          const msg = currentLanguage === 'ar' ? 'خطأ في قراءة الملف' : 'Error reading file';
+          showToast(msg);
+          btn.disabled = false;
+          progressDiv.classList.add('hidden');
+        };
+
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.querySelectorAll('.video-tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tab = e.currentTarget.dataset.tab;
+        
+        document.querySelectorAll('.video-tab-btn').forEach(b => {
+          b.classList.remove('active', 'text-purple-600', 'border-b-2', 'border-purple-600');
+          b.classList.add('text-slate-600');
+        });
+        e.currentTarget.classList.add('active', 'text-purple-600', 'border-b-2', 'border-purple-600');
+        e.currentTarget.classList.remove('text-slate-600');
+
+        document.querySelectorAll('.video-tab-content').forEach(c => {
+          c.classList.add('hidden');
+        });
+        document.getElementById(tab + '-tab').classList.remove('hidden');
+
+        if (tab === 'link') {
+          document.getElementById('video-url').required = true;
+          document.getElementById('video-file').required = false;
+        } else {
+          document.getElementById('video-url').required = false;
+          document.getElementById('video-file').required = true;
+        }
+      });
+    });
+
+    const uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('video-file');
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('bg-purple-100', 'border-purple-500');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('bg-purple-100', 'border-purple-500');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('bg-purple-100', 'border-purple-500');
+      
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        updateFileInfo(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        updateFileInfo(e.target.files[0]);
+      }
+    });
+
+    function updateFileInfo(file) {
+      const fileInfo = document.getElementById('file-info');
+      const fileDisplay = document.getElementById('file-display');
+      const fileSize = document.getElementById('file-size');
+      
+      fileDisplay.textContent = file.name;
+      fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+      fileInfo.classList.remove('hidden');
+    }
+
+    document.getElementById('comment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (allData.filter(d => d.type === 'comment').length >= 999) {
+        const msg = currentLanguage === 'ar' ? 'تم الوصول للحد الأقصى من التعليقات' : 'Maximum comments reached';
+        showToast(msg);
+        return;
+      }
+
+      const video = allData.find(d => d.__backendId === currentVideoId);
+      if (!video) return;
+
+      const btn = document.getElementById('submit-comment-btn');
+      btn.disabled = true;
+
+      const comment = {
+        __backendId: generateId(),
+        type: 'comment',
+        video_id: video.user_id + '_' + video.video_title,
+        commenter_name: document.getElementById('commenter-name').value.trim(),
+        comment_text: document.getElementById('comment-text').value.trim(),
+        created_at: new Date().toISOString()
+      };
+
+      allData.push(comment);
+      saveData();
+      btn.disabled = false;
+
+      const msg = currentLanguage === 'ar' ? 'تم إضافة تعليقك! 💬' : 'Comment added! 💬';
+      showToast(msg);
+      document.getElementById('comment-text').value = '';
+      renderComments(video.user_id + '_' + video.video_title);
+    });
+
+    document.getElementById('search-input').addEventListener('input', performSearch);
+    document.getElementById('search-talent').addEventListener('change', performSearch);
+
+    function loadData() {
+      const stored = localStorage.getItem('etqan_got_talent_data');
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveData() {
+      localStorage.setItem('etqan_got_talent_data', JSON.stringify(allData));
+      renderStats();
+      renderProfiles();
+    }
+
+    function init() {
+      allData = loadData();
+      
+      const saved = localStorage.getItem('currentUser');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        document.getElementById('nav-buttons').classList.remove('hidden');
+        showPage('home');
+      } else {
+        showPage('login');
+      }
+      
+      updateTranslations();
+      renderStats();
+      renderProfiles();
+      initializeVoiceSearch();
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca5cb5d73b99359',t:'MTc3MDQ5Nzc5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
